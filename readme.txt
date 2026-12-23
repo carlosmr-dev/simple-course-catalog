@@ -1,4 +1,4 @@
-=== CMR Course Catalog ===
+=== Simple Course Catalog ===
 Contributors: carlosmr96
 Donate link: https://www.paypal.me/carlosmr96/5
 Tags: courses, catalog, education

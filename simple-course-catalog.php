@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: CMR Course Catalog
+ * Plugin Name: Simple Course Catalog
  * Description: Publish a course catalog with syllabus, instructor, duration and enrollment links.
  * Version: 1.0.0
  * Requires at least: 6.0
@@ -9,7 +9,7 @@
  * Author URI: https://carlosmr.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cmr-course
+ * Text Domain: simple-course-catalog
  * Domain Path: /languages
  */
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', static function () {
     // Bundled Spanish translations also work in standalone ZIP installs.
-    load_plugin_textdomain( 'cmr-course', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    load_plugin_textdomain( 'simple-course-catalog', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }, 0 );
 
 const TYPE = 'cmr_course';
@@ -27,29 +27,29 @@ const TOPIC = 'cmr_course_topic';
 
 function schema() {
     return array(
-        'teacher' => array( __('Instructor', 'cmr-course'), 'text' ),
-        'duration' => array( __('Duration', 'cmr-course'), 'text' ),
-        'enroll' => array( __('Enroll', 'cmr-course'), 'url' ),
+        'teacher' => array( __('Instructor', 'simple-course-catalog'), 'text' ),
+        'duration' => array( __('Duration', 'simple-course-catalog'), 'text' ),
+        'enroll' => array( __('Enroll', 'simple-course-catalog'), 'url' ),
     );
 }
 
 function register_content() {
     register_post_type( TYPE, array(
-        'labels' => array( 'name' => __('Courses', 'cmr-course'), 'singular_name' => __('Course', 'cmr-course'), 'add_new_item' => __('Course', 'cmr-course') ),
+        'labels' => array( 'name' => __('Courses', 'simple-course-catalog'), 'singular_name' => __('Course', 'simple-course-catalog'), 'add_new_item' => __('Course', 'simple-course-catalog') ),
         'public' => true, 'show_ui' => true, 'show_in_rest' => true,
         'has_archive' => false, 'rewrite' => false,
         'menu_icon' => 'dashicons-welcome-learn-more',
         'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'page-attributes' ),
     ) );
     register_taxonomy( TOPIC, TYPE, array(
-        'label' => __('Subjects', 'cmr-course'), 'hierarchical' => true, 'show_admin_column' => true,
+        'label' => __('Subjects', 'simple-course-catalog'), 'hierarchical' => true, 'show_admin_column' => true,
         'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'rewrite' => false,
     ) );
 }
 add_action( 'init', __NAMESPACE__ . '\\register_content' );
 
 add_action( 'add_meta_boxes_cmr_course', static function () {
-    add_meta_box( 'cmr-course', __('Details', 'cmr-course'), static function ( $post ) {
+    add_meta_box( 'cmr-course', __('Details', 'simple-course-catalog'), static function ( $post ) {
         wp_nonce_field( 'cmr_course', 'cmr_course_nonce' );
         foreach ( schema() as $key => list( $label, $kind ) ) {
             $value = get_post_meta( $post->ID, '_cmr_course_' . $key, true );
@@ -127,7 +127,7 @@ add_shortcode( 'cmr_courses', static function ( $atts ) {
 
     $list = new \WP_Query( $args );
 
-    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'cmr-course') ) . '</p>';
+    if ( ! $list->posts ) $html .= '<p>' . esc_html( __('No results.', 'simple-course-catalog') ) . '</p>';
     foreach ( $list->posts as $item ) {
         $id = $item->ID;
         $title = esc_html( get_the_title( $id ) );
@@ -135,8 +135,8 @@ add_shortcode( 'cmr_courses', static function ( $atts ) {
             . '<h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . $title . '</a></h3>'
             . wpautop( esc_html( get_the_excerpt( $item ) ) ) . details( $id ) . '</article>';
     }
-    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_course_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'cmr-course') ) . '</a> ';
-    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_course_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'cmr-course') ) . '</a>';
+    if ( $page > 1 ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_course_page', $page - 1 ) ) . '">' . esc_html( __('Previous', 'simple-course-catalog') ) . '</a> ';
+    if ( $page < $list->max_num_pages ) $html .= '<a href="' . esc_url( add_query_arg( 'cmr_course_page', $page + 1 ) ) . '">' . esc_html( __('Next', 'simple-course-catalog') ) . '</a>';
     $busy = false;
     return $html . '</section>';
 } );
