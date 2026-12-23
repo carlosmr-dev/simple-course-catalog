@@ -1,0 +1,32 @@
+msgid ""
+msgstr "Project-Id-Version: cmr-course 0.1.0\nContent-Type: text/plain; charset=UTF-8\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Course"
+msgstr ""
+
+msgid "Courses"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Duration"
+msgstr ""
+
+msgid "Enroll"
+msgstr ""
+
+msgid "Instructor"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "No results."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Subjects"
+msgstr ""
